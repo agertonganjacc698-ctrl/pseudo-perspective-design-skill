@@ -1,122 +1,90 @@
-# Pseudo-Perspective Lexicon & Prompt Formulas
+# 空间设计双语词库与六套构图公式
 
-Use this reference when assembling prompts in Mode A or replacing flat keywords in Mode B. Pick **2–4 targeted triggers** per chosen mechanism instead of stuffing every word from a category.
+A 起草或 B 改写需要纵深、尺度或主体分离时查阅。先按[主协议](../SKILL.md)确定用途与不可变条件。选一个主要视觉关系，按需要补一两种线索，句中交代“谁相对谁、从哪里看、哪里最清楚”。以下术语可选，保留用户指定的镜头、画幅和光线。纯平面或数据表达可跳过整份词库。
 
----
+## 五个维度
 
-## 1. Categorized Bilingual Trigger Bank (五大维度词库)
+### A. 方向 · Direction
 
-### A. Linear Extension & Vector Direction (线性延伸 · 方向词)
-*Goal: Force AI to establish a vanishing point and directional flow rather than a flat front elevation.*
+让视线从起点到达明确目标。沿道路延伸可用 `stretching into the distance`，灯带或屋檐可用 `leading lines`、`converging lines`，终点可用 `a single vanishing point`。隧道用 `receding arches`，弯路用 `a winding path leading toward…`。需要准确展示正面结构时可改用平行线和正视取景。
 
-- **Directional Verbs (动态趋向动词)**: `stretching`, `leading to`, `converging`, `extending`, `flowing into`, `vanishing`
-- **Geometric Structure Nouns (结构引导名词)**: `vanishing point`, `leading lines`, `perspective grid`, `tunnel vision`, `infinite corridor`, `converging lines`
-- **Depth Adjectives (纵深形容词)**: `deep`, `endless`, `bottomless`, `strong perspective`, `deep depth`
+### B. 空气与层次 · Atmospheric perspective
 
-### B. Atmospheric Perspective & Density Layering (空气透视 · 密度词)
-*Goal: Apply Da Vinci's atmospheric density law — **near**: sharp texture, high contrast, dense detail; **far**: blurred texture, low contrast, sparse detail, and **faded/desaturated color (色彩越淡)**. Rule: **"Don't list background objects—describe the air."***
+- 前后关系：近处遮挡 `foreground framing`、中景主体 `a distinct midground subject`、远景对比递减 `diminishing contrast in the distance`。
+- 空气介质：薄霭 `haze`、层雾 `layered fog`、尘粒 `dust particles`、远处褪色 `desaturated distant ridges`。只在环境允许时添加。
+- 焦点控制：选择性对焦 `selective focus`、浅景深 `shallow depth of field`、前景虚化 `foreground bokeh`。需要全清时用 `sharp from front to back`，靠位置、轮廓和对比区分层次。空气透视与失焦可分别使用。
 
-- **Light & Volumetric Cues (光影介质)**: `volumetric lighting`, `god rays`, `raytracing`, `shadows`, `dramatic shadows`
-- **Atmospheric Medium (空气密度)**: `haze`, `mist`, `fog`, `layered fog`, `dust particles`, `atmospheric perspective`, `atmospheric depth`, `fading into white mist`
-- **Optical Focus Layering (景深虚实)**: `depth of field`, `shallow depth of field`, `bokeh`, `blur`, `focus`, `foreground bokeh`, `soft bokeh`, `blurred foreground`, `selective focus`
+### C. 尺度与视点 · Scale and viewpoint
 
-### C. Forced Perspective & Extreme Scale (强制透视 · 尺度与机位词)
-*Goal: Break AI's mundane 50mm "tourist snapshot" balance via extreme size collision ("巨物与微尘").*
+- 小参照：`tiny silhouette`、`a lone figure at the entrance`。巨大主体：`colossal`、`monolithic`、`mountain-sized`。选择相对大小可以比较的对象。
+- 仰视：`low angle`、`worm's-eye view`、`looking up`。俯视：`high angle`、`bird's-eye view`。平视：`eye-level view`。动态前冲可用 `action shot`、`a hand reaching toward the camera`。
+- 史诗场景检查小参照能否辨认、大主体是否占据主导、人物视线和建筑走向是否呼应。实物尺度展示依据[多视角资料](./multi-angle-and-scale-lock.md)，避免把视觉夸张当作尺寸证据。
 
-- **Scale Adjectives (尺度极差词)**: `gigantic`, `colossal`, `massive`, `monolithic`, `mountain-sized`, `tiny`, `miniature`, `overwhelming scale`, `insane proportion`, `megalophobia`, `dramatic contrast`
-- **Camera Elevation Angles (极端机位词)**: `extreme low angle`, `low angle`, `worm's-eye view`, `looking up`, `high angle`, `bird's-eye view`, `drone view`
+### D. 镜头与取景 · Optics and framing
 
-### D. Optical Lens Codes (镜头代码 · 物理焦段插件)
-*Goal: Override AI's default 35–50mm neutral perspective with distinct photographic physics.*
+数字是构图提示。先确定相机位置和拍摄距离，再选择覆盖所需视野的焦距。固定机位仅改变焦距不会改变物体之间的透视关系。生成提示词不保证还原精确光学投影。
 
-1. **Wide-Angle Tension (广角张力 · 14mm–24mm)**
-   - *Effect*: Barrel distortion stretches foreground edges and pushes background deep away; `fisheye lens` adds extreme spherical-space distortion (`类似球形空间`).
-   - *Best for*: Cyberpunk streets, grand palace interiors (`宏伟的宫殿内部`), monumental halls, giant creatures, kinetic pop-out action.
-   - *Triggers*: `ultra-wide angle`, `wide angle`, `fisheye lens`, `14mm lens`, `16mm lens`, `GoPro footage`, `distorted perspective`.
-   - *Combo tip*: Pair with `action shot` to make subjects feel like they are lunging out of the screen.
+| 目标 | 可选英文表达 | 取舍 |
+|---|---|---|
+| 街巷纵深、运动临场感 | `wide angle`、`14–24mm lens`、`near-ground viewpoint` | 靠近前景放大远近差。只有追求弯曲夸张时才选 `fisheye lens` |
+| 展示形态、人物表情 | `natural perspective`、`50mm lens`、`85mm portrait` | 以合适距离与取景保持比例；焦距不能代替实物核验 |
+| 山峦叠合、悬日 | `distant viewpoint`、`telephoto lens`、`200mm lens`、`800mm lens`、`compressed perspective` | 远机位配窄视角，安排人物与远景对齐 |
+| 微缩模型 | `tilt-shift miniature effect`、`diorama`、`a narrow band of focus` | 高位俯视，控制清晰带位置，保留主要识别物 |
+| 材质特写 | `macro lens`、`100mm macro`、`fine surface texture` | 指定清晰区域和允许的裁切范围，需要时用 `focus stacking` 表达更大的清晰范围 |
 
-2. **Telephoto Compression (长焦压缩 · 85mm–200mm / 800mm)**
-   - *Effect*: Intentionally eliminates near-big/far-small distortion, pulling distant mountains, buildings, or a giant sun right behind the subject like stacked paper cutouts.
-   - *Best for*: Lonely silhouettes, giant-sun cityscapes (悬日), high-fashion editorial minimalism.
-   - *Triggers*: `telephoto lens`, `200mm lens`, `800mm lens`, `compressed perspective`, `flattened image`.
+### E. 光影与可读性 · Light and separation
 
-3. **Tilt-Shift Miniature Faking (移轴微缩)**
-   - *Effect*: Ultra-shallow horizontal focus band blurs top and bottom edges, tricking perception into viewing real scenes as miniature dioramas.
-   - *Best for*: Overhead city views, harbors, crowds, whimsical architectural overviews.
-   - *Triggers*: `tilt-shift`, `miniature faking`, `diorama`, `selective focus`.
+- 明暗分区：`chiaroscuro`、`dramatic shadows`、`high contrast`。眼神主导的人像可加 `tack-sharp eyes`、`small catchlights`，检查半身或特写裁切是否符合要求。
+- 轮廓与材质：逆光 `backlighting`、轮廓光 `rim light`、掠射侧光 `grazing sidelight`、中性正面补光 `neutral front fill`。全清商品可用 `even diffused light`。必须看清标签时保留正面信息。
+- 环境光束：`volumetric lighting`、`sunbeams cutting through fog`、`shafts of light`。不要覆盖文案区或把不允许的雾、光斑带入白底图。
 
-4. **Macro Extreme Scale (微距镜头 · 极近景深)**
-   - *Effect*: Exaggerates tiny foreground subjects into monumental close-ups while melting the background into razor-thin optical blur.
-   - *Best for*: Insects, dew drops, micro-worlds, product textures with dramatic foreground-to-background falloff.
-   - *Triggers*: `macro`, `macro lens`, `shallow depth of field`, `bokeh`.
+## 六套构图公式
 
-### E. Light & Shadow Sculpting (光影雕刻 · 明暗切分空间)
-*Goal: Separate foreground, midground, and background purely through luminance contrast.*
+### Formula 1 · 线性延伸 / Linear extension
 
-- **Chiaroscuro (明暗对照法 — Caravaggio / Rembrandt oil-painting technique)**: `chiaroscuro`, `high contrast`, `dramatic shadows`, `deep shadows` *(Dark backgrounds recede infinitely; lit subjects pop forward. **NEVER** use `uniform lighting`.)*
-- **Backlighting & Silhouette (逆光剪影 — Lowest-Cost Layer Separation)**: `silhouette of [Subject] against a bright [Background]`, `backlighting`, `rim light` *(Strips interior detail so AI focuses 100% on distance separation.)*
-- **Tyndall Effect (丁达尔效应 — Physicalized Leading Lines)**: `god rays`, `volumetric lighting`, `shafts of light`, `dusty atmosphere`, `sunbeams cutting through fog`
+路径 + 汇聚线 + 明确终点 + 机位。适合街道、隧道、桥梁。
 
----
+> A rain-slick street seen from pavement level, reflected neon lines converging toward one distant vanishing point beneath an elevated railway, wide-angle view.
 
-## 2. Battle-Tested Prompt Formulas (实战公式库)
+### Formula 2 · 巨物压迫 / Scale contrast
 
-### Formula 1: Infinite Extension (无限延伸流)
-*Use for: Streets, corridors, tunnels, bridges, cyberpunk cities, sci-fi interiors.*
-```text
-[Subject] + [Linear guiding terms] + [Vanishing point description] + [Wide-angle lens & low angle]
-```
-**Reference Example**:
-> `A futuristic cyberpunk street, stretching endlessly into the void, neon lines converging, leading towards a massive digital sunset, ultra-wide angle 14mm lens, low angle view.`
+小参照 + 巨型对象 + 注视方向 + 低机位。适合奇幻场景或巨构概念图。
 
-### Formula 2: Colossal Oppression (巨物压迫流)
-*Use for: Fantasy epics, sci-fi megastructures, awe, megalophobia, heroic vulnerability.*
-```text
-[Tiny human/anchor subject] + [Colossal counterpart] + [Extreme upward / worm's-eye angle] + [Scale contrast terms]
-```
-**Reference Example**:
-> `A tiny lone knight standing before a colossal, mountain-sized ancient dragon, extreme worm's-eye view, looking up, overwhelming scale, insane proportion, megalophobia.`
+> A tiny lone traveler at the foot of a colossal stone arch, looking up as the pillars rise out of the frame, worm's-eye view.
 
-### Formula 3: Atmospheric Depth (空气纵深流)
-*Use for: Forests, mountains, architecture in mist, mystery, suspense, serene depth. Works without relying on linear geometry by enforcing a **"sharp → blurred → vanished" (`清晰—模糊—消失`)** depth gradient.*
-```text
-[Blurred foreground occluder] + [Midground subject] + [Layered fog/atmosphere] + [Misty / bokeh background]
-```
-**Reference Example**:
-> `Blurred fern leaves in foreground, a mysterious cabin in the woods, thick layered fog, atmospheric depth, fading into white mist, soft bokeh.`
+### Formula 3 · 空气纵深 / Atmospheric depth
 
-### Formula 4: Telephoto Editorial Compression (长焦压缩高级感流)
-*Use for: Giant sun/moon behind city or traveler, minimalist loneliness, stacked architectural layers.*
-```text
-[Subject / silhouette] + [Distant monumental backdrop pulled close] + [Telephoto focal length & compression] + [Rim light / minimal negative space]
-```
-**Reference Example**:
-> `A lone silhouette of a traveler walking along a ridge against a gigantic glowing setting sun, telephoto 800mm lens, compressed perspective, layered hazy silhouettes, rim light, minimalism, negative space.`
+近处轮廓 + 清晰中景 + 远处对比递减。适合森林、山野、雾中建筑。
 
-### Formula 5: Tilt-Shift Diorama (移轴微缩奇观流)
-*Use for: Playful toy-like cities, trains, harbors, architectural models.*
-```text
-[Real-world scene from elevated angle] + [Tilt-shift & miniature faking cues] + [Crisp sunlight & narrow focus band]
-```
-**Reference Example**:
-> `A bustling coastal harbor with tiny fishing boats and colorful houses, high bird's-eye view, tilt-shift photography, miniature faking, diorama aesthetic, shallow focus band, crisp directional sunlight.`
+> Dark fern leaves frame a cabin in a forest clearing. The cabin windows are sharply defined. Distant pines fade into successive layers of pale fog.
 
-### Formula 6: High-Contrast Silhouette Separation (逆光剪影极简分层流)
-*Use for: Instant foreground-background pop with minimal prompt bloat.*
-```text
-Silhouette of [Subject] + against a bright [Background/Light source] + [Rim light] + [Atmospheric haze / god rays]
-```
-**Reference Example**:
-> `Silhouette of a lone swordsman standing in a temple doorway against a bright misty courtyard, strong rim light, shafts of light cutting through dusty atmosphere, chiaroscuro, high contrast.`
+### Formula 4 · 长焦叠景 / Telephoto compression
 
----
+远机位 + 人物与远景对齐 + 窄视野 + 留白。适合悬日、远山与杂志封面。
 
-## 3. Mechanism Compatibility Matrix (组合避冲表)
+> From a distant viewpoint, a lone traveler on a ridge aligns with a huge setting sun. An 800mm telephoto view stacks the hazy ridgelines below a generous expanse of open sky.
 
-| Primary Mechanism | Best Compatible Amplifiers | Avoid Combining With |
-| :--- | :--- | :--- |
-| **Linear Extension** | `14mm–24mm` wide angle, Tyndall `god rays`, `low angle`, `16:9`/`21:9` | `telephoto`, `200mm`, `flattened image`, `1:1` |
-| **Atmospheric Density** | `blurred foreground`, `volumetric lighting`, `silhouette + rim light`, `negative space` | Dense list of sharp background objects, `uniform lighting` |
-| **Forced Scale Contrast** | `worm's-eye view`, `16mm` wide angle, `silhouette`, `9:16` vertical canvas | Eye-level `50mm` framing, balanced proportions, cluttered foreground |
-| **Telephoto Compression** | `silhouette`, `rim light`, `layered haze`, `minimalism`, `negative space` | `14mm`, `fisheye`, `ultra-wide angle`, `distorted perspective` |
-| **Tilt-Shift Miniature** | `high angle` / `bird's-eye view`, crisp directional light | `worm's-eye view`, `fisheye lens` |
+### Formula 5 · 移轴微缩 / Tilt-shift miniature
+
+俯瞰真实景物 + 狭窄清晰带 + 周围渐虚。适合港口、列车、城市街区。
+
+> A coastal harbor seen from high above, a narrow band of sharp focus across the fishing boats, softly blurred rooftops and water at the frame edges, crisp sunlight, tilt-shift miniature effect.
+
+### Formula 6 · 逆光分离 / Backlit silhouette
+
+深色主体 + 较亮背景 + 边缘亮线。适合允许弱化正面细节的剪影。需要人脸或商品信息时，保留轮廓光并补亮正面。
+
+> A dancer in profile against a luminous studio window, a fine rim of light tracing her dark silhouette, open space in the direction of her gaze.
+
+## 组合与冲突检查
+
+| 主方法 | 可兼容 | 同一区域要避免的矛盾 |
+|---|---|---|
+| 线性延伸 | 低视点、重复路灯、地面反射 | 同一机位同时要求强近大远小和远镜头式叠平 |
+| 尺度反差 | 入口人影、已知大小的物体 | 同时要求巨物奇观和严格的实物相对大小 |
+| 空气纵深 | 轮廓重叠、分层明度 | 雾或虚化遮住必须看清的细节 |
+| 长焦叠景 | 天际线、极简留白 | 同一镜头同时要求显著鱼眼弯曲和直线保真 |
+| 移轴微缩 | 高机位、集中清晰带 | 清晰带外又要求整幅纤毫毕现 |
+| 逆光分离 | 轮廓光、允许的正面补光 | 同一面既是纯黑剪影又要逐字可读 |
+
+遇到冲突先保留用户明确约束，撤去可选修饰。两项硬要求相互排斥时，说明冲突并让用户选择。不同镜头可以分别使用不同方法。

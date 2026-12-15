@@ -1,42 +1,33 @@
-# Pseudo-Perspective Design (AI 空间设计意图转译 Skill)
+# 伪透视设计 · Pseudo-Perspective Design
 
-将模糊的视觉/空间设计意图，精准转译为具备强烈纵深感、空气层次、巨物压迫、光学镜头语言与光影雕刻的高质量 AI 生图提示词（适用于 Midjourney、Flux、Stable Diffusion、Nano Banana、即梦等）。
+把视觉需求整理成生图提示词、分镜清单或版式说明。可以从零起草，也可以诊断旧稿、只改一处、转换平台语法，或根据参考图规划多视角画面。
 
-## 目录结构
+它先区分观众要看清什么、哪些事实有依据、哪些地方不能动。电影场景可以强调纵深，白底商品图可以保持均匀光和全清，图表与图标可以只靠平面层级。
 
-```text
-pseudo-perspective-design/
-├── SKILL.md                               # 核心协议：心智模型、意图路由表、执行流程与防冲突体检
-├── README.md                              # 安装与使用说明（本文件）
-└── references/
-    ├── lexicon-and-formulas.md            # 五大维度双语词库、6 套实战公式、机制组合避冲表
-    └── diagnostics-and-rewrites.md        # 6 大平面化病灶诊断、画幅/参数规范、前后改造对照案例
-```
+## 安装
 
-## 快速安装
+1. 如果拿到的是压缩包，先解压。找到直接包含 [SKILL.md](./SKILL.md) 和 `references/` 的 `pseudo-perspective-design/` 文件夹，连同参考文件一起复制。不要复制仓库外层目录。
+2. 按客户端支持的路径放置。使用项目级 Agent Skills 目录时，入口为 `.agents/skills/pseudo-perspective-design/SKILL.md`。若支持用户级目录，可放在 `~/.agents/skills/pseudo-perspective-design/`。使用 Claude Code 的项目级技能目录时，可放在 `.claude/skills/pseudo-perspective-design/`。
+3. 按客户端要求重新加载并确认技能列表中出现该名称。可直接点名 `pseudo-perspective-design` 调用。自动匹配取决于客户端。
 
-将解压后的 `pseudo-perspective-design` 整个文件夹放入对应 AI 工具的 Skills 目录即可：
+## 可以这样问
 
-- **Antigravity / 通用 Agent Skills**
-  - 项目级：`<你的项目>/.agents/skills/pseudo-perspective-design/`
-  - 全局级：`~/.agents/skills/pseudo-perspective-design/`
-- **Claude Code**
-  - 项目级：`<你的项目>/.claude/skills/pseudo-perspective-design/`
-  - 全局级：`~/.claude/skills/pseudo-perspective-design/`
-- **Cursor / Codex / 其他支持 SKILL.md 的客户端**
-  - 放入对应工具的 `skills/` 目录即可自动识别。
+- **电影构图**　“给我写一段雨后长廊的英文提示词，灯光引向尽头，保持方形，不出现人物。”
+- **商品与广告**　“按参考做两张图的 GPT Image 2 提示词。第一张纯白底，整件清晰。第二张突出玻璃质感，左侧留三分之一给后期标题。”
+- **局部修改**　“只把这段提示词的背景从灰色改成米色，保留其他内容，只回改后的提示词。”
+- **多视图**　“按我给的产品照片规划正面、侧面、手持三镜。哪些信息还需要补拍，请分开写。”
+- **平面与信息**　“按附表设计一张横版中文对比图，保留数据和单位，只要版式说明。”
 
-## 使用示例
+支持按要求整理 GPT Image 2、Nano Banana、Midjourney、FLUX、Stable Diffusion 和即梦等工具的提示词。没有指定平台时优先写自然语言。实际参数、出图与成品校验取决于所用工具和资料。
 
-安装后，直接用自然语言说出你的视觉意图或痛点即可自动触发：
+## 随附手册
 
-- **从零写提示词**：`帮我写一个雨夜赛博朋克小巷的提示词，要有强烈的电影纵深感`
-- **长焦压缩 / 悬日**：`想画一个孤独的旅人站在巨大落日前，要高级杂志极简感`
-- **微缩模型**：`画一个海边港口，要有移轴微缩玩具模型的感觉`
-- **旧提示词诊断升级**：`我这个提示词出图太像普通游客照、画面太平了，帮我用伪透视升级一下：A man standing in front of a tall building.`
+| 手册 | 查什么 |
+| --- | --- |
+| [空间词库与公式](./references/lexicon-and-formulas.md) | 方向、空气、尺度、镜头和光影 |
+| [商业与电商](./references/commercial-and-ecommerce.md) | 主图、详情、布光、留白及精华和保健品示例 |
+| [多角度与比例](./references/multi-angle-and-scale-lock.md) | 跨视角保持身份、区分未知结构、选用罐装六镜 |
+| [平面与信息设计](./references/flat-and-information-design.md) | 图标、流程、服务与课程主视觉、中文图表 |
+| [诊断与改写](./references/diagnostics-and-rewrites.md) | 定位问题、控制修改范围、比较改写前后 |
 
-## 核心能力
-
-1. **设计意图 → 空间策略路由**：自动将情绪/视觉需求映射到线性延伸、空气透视、强制尺度反差、长焦压缩、移轴微缩或光影雕刻。
-2. **物理一致性防冲突体检**：出词前自动拦截广角/长焦冲突、`uniform lighting` 破坏立体感、`1:1` 压扁透视、过高 `--s` 装饰化等常见问题。
-3. **可解释、可微调**：每次输出均附带「意图 → 关键触发词」映射，方便按单一维度精准迭代，告别盲目抽卡。
+单张照片不足以确定不可见结构或无标尺的真实尺寸。准确标签需要原稿，准确图表需要原始数据。提示词不能代替实物核对、文字校对或 CAD 建模。

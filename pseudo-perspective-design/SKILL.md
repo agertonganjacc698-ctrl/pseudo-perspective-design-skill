@@ -1,100 +1,79 @@
 ---
 name: pseudo-perspective-design
 description: >-
-  Translate visual and spatial design intent into high-depth AI image-generation
-  prompts using "pseudo-perspective" (伪透视) triggers across direction,
-  atmospheric density, extreme scale, optical lens physics, and light sculpting.
-  Use when crafting or revising prompts for Midjourney, Flux, Stable Diffusion,
-  Nano Banana, or other image generators—especially when the user wants cinema-
-  grade depth, epic scale/megalophobia, atmospheric layering, telephoto
-  compression, tilt-shift miniature look, or complains that AI images look flat,
-  sticker-like, cramped, or like "tourist snapshots" (画面太平、缺乏纵深、像贴图、
-  游客照、没有空间感/电影感/压迫感). Also use when translating vague visual
-  design intent into structured camera, lighting, composition, and aspect-ratio
-  instructions. Not for 3D CAD/Blender modeling or technical UI wireframing.
+  Write, diagnose, revise or convert AI image prompts, visual briefs and shot lists.
+  Use for cinematic depth, product photography, e-commerce listings, brand banners,
+  reference-based multi-angle planning, flat graphics, icons, diagrams and infographics.
+  适用于伪透视、画面太平、构图与留白、上架主图、商品详情、商业海报、单图多角度、
+  平面设计、信息图、中文图表版式及生图提示词局改或跨平台转换。
+  Covers GPT Image 2, Nano Banana, Midjourney, FLUX, Stable Diffusion and 即梦.
+  Excludes unrelated copywriting, standalone data analysis, CAD modeling and UI code.
 ---
 
-# Pseudo-Perspective Design (AI 空间设计意图转译协议)
+# 伪透视设计 · Pseudo-Perspective Design
 
-## Core Mental Model: Why AI Misreads Spatial Intent
+先判断观众需要看懂什么，再决定画面如何组织。需要远近感时，用方向、空气、尺度、镜头和光影在平面上提示空间。需要读数、辨认或遵循步骤时，可以只用平面层级。
 
-Image-generation models do **not** compute 3D geometry—they act as **"blind painters" (盲人画师)** imitating statistical 2D pixel arrangements learned from photography and cinema.
+## 1. 逐张明确任务
 
-- **Role mindset shift (从“写词人”升级为“空间架构师 + 导演”)**: Do not act like a word-writer pasting pretty stickers onto a 2D canvas. Act like an **architect** building spatial depth and a **director** staging the camera, treating the image as a window into a deep 3D world.
-- **Why literal spatial descriptions fail**: Writing static positions (`flower in foreground, mountain in background`) or leaving default framing (`~35–50mm` eye-level, uniform light) yields flat, sticker-like collages or mundane "ID-photo / tourist-snapshot" proportions.
-- **How to translate design intent**: Convert the user's emotional or aesthetic goal into **perceptual depth proxies ("pseudo-perspective" / 伪透视)** built on three pillars plus two optical-physical amplifiers:
-  1. **Direction (线性延伸)** — Converging vectors and vanishing points reshape the horizon.
-  2. **Density (空气透视)** — Air has density: nearer objects show crisp texture, high contrast, and dense detail; farther objects grow blurred, lower in contrast, and **faded/desaturated in color (色彩越淡)** (**"don't pile up background objects—write the air"**).
-  3. **Scale (强制透视)** — Extreme contrast between tiny and colossal elements shatters mundane 50mm proportions.
-  4. **Optics (镜头代码)** — Explicit focal lengths override AI's flat default lens (`14–24mm` stretch vs. `85–800mm` compression vs. `macro` close-up scale vs. `tilt-shift` miniature).
-  5. **Light Sculpting (光影雕刻)** — Luminance contrast, rim-lit silhouettes, and Tyndall light shafts physically carve foreground, midground, and background.
+本文件统一规定取舍顺序。参考手册只提供可选方法和例子，不能覆盖明确要求。**先守住已知事实、用户硬限制与已提供的渠道规范，再优化用途和阅读顺序，最后考虑风格。** 硬条件互相冲突时，说明具体矛盾，询问可调整哪一项，先交付不受影响的部分。
 
----
+以下问题供内部判断。已有答案直接沿用，不要求用户逐项填写，也不强制把分析写进交付物。
 
-## Step 1: Decode Design Intent (设计意图 → 空间策略路由)
+1. **用途**　给谁看、放在哪里、希望观众认出什么或采取什么行动？同一组的主图、特写、场景图和信息图分别决定，不把上一张的布景带到下一张。
+2. **证据**　分清「用户给定」「图中可见」「估计」「未知」。只采用指定参考及区域。用户描述不等于亲眼见到；若参考与规格冲突，指出差异再确认。估计须标明依据和范围，未知项不得补成事实。缺资料影响真实性时，索取最少的补图、原稿、数据或规格。仅在允许创意推演时标明“概念示意”，与实物方案分开。
+3. **硬限制**　记录张数、画幅与尺寸、要保留的主体与品牌元素、原文和数据、色数、清晰度、禁用项、允许改动范围、语言和交付格式。缺失且影响执行的条件才追问。低风险偏好可用可撤回的假设，适当说明。未知的平台规则不当作已知要求。
+4. **视觉顺序**　定第一眼、第二眼和最后读到的信息。标题、注释、按钮分别指定位置，并区分图内文字和后期排字。只要预留区时，保持干净，不画字、占位符或按钮。
+5. **空间预算**　区分占宽、占高、面积及其参照物。先扣除必须空出的区域及边距，再按物体比例检查是否放得下。上下通栏留白限制可用高度，左右通栏限制宽度。相交区域只扣一次，局部留白要检查实际轮廓是否侵入。例如左侧净空占全宽 40%，不重叠的主体最多占宽 60%，若还要求占宽 75%，先解决冲突。不可用裁切或变形偷偷满足比例。
 
-Never dump perspective buzzwords blindly. First infer the **dominant emotional/visual intent** from the user's request, then lock in **1 Primary Mechanism** and at most **1–2 Compatible Amplifiers**:
+## 2. 选择操作
 
-| User Design Intent / Feeling (设计意图) | Primary Spatial Mechanism | Lens & Angle | Light Sculpting | Ideal Aspect Ratio |
-| :--- | :--- | :--- | :--- | :--- |
-| **电影纵深 / 走廊穿越 / 宏大街道** | Linear Extension (线性延伸) | `14mm–24mm`, `ultra-wide angle`, `low angle` | Volumetric / neon reflections / Tyndall shafts | `16:9` or `21:9` |
-| **史诗压迫 / 巨物恐惧 / 敬畏感** | Forced Scale Contrast (巨物与微尘) | `extreme low angle`, `worm's-eye view`, `16mm` | Backlit silhouette + rim light / dramatic shadows | `9:16` (vertical drop) or `21:9` |
-| **神秘悬疑 / 森林层次 / 呼吸感** | Atmospheric Density (不写环境写空气) | `shallow depth of field`, `foreground bokeh` | `volumetric lighting`, `god rays`, `layered fog` | `16:9` or `3:2` |
-| **高级杂志感 / 孤独极简 / 悬日压迫** | Telephoto Compression (主动消除近大远小) | `telephoto lens`, `200mm` / `800mm`, `compressed perspective` | `silhouette against bright background`, `rim light` | `16:9` or `4:5` |
-| **微缩模型 / 上帝视角 / 玩具精致感** | Tilt-Shift Optics (移轴虚化骗局) | `tilt-shift`, `high angle` / `bird's-eye view`, `miniature faking` | Crisp directional sun + selective focus band | `16:9` or `3:2` |
-| **冲出屏幕 / 极限运动 / 速度张力** | Wide-Angle Barrel Distortion + Action | `fisheye lens` / `GoPro footage`, `14mm`, `action shot` | High-contrast chiaroscuro, dynamic rim light | `16:9` or `9:16` |
-| **人物/主体突出 / 戏剧化立体感** | Light Sculpting (明暗切分空间) | Moderate depth of field (`bokeh`) | `chiaroscuro`, `high contrast`, `dramatic shadows` | Match subject framing |
+### A · 起草
 
-> **Ambiguity rule**: If the user only names a subject (e.g., "画一个赛博朋克街道" or "画一个孤独的旅人") without specifying mood, default to the strongest cinematic fit for that subject—or briefly offer 2 contrasting spatial interpretations (e.g., *14mm wide-angle deep stretch* vs. *200mm telephoto compressed giant sun*).
+根据用途写出主体、动作或关系、构图、必要细节和排除项。每张选一个主要方法，按需加一两种相容手段。先保留必要信息，删去不能服务目标的装饰。若用户只给主题，可先给一版简洁草案，或在方向差异很大时提供两个可选方向。
 
----
+### B · 诊断、局改或转换
 
-## Step 2: Execute by Mode
+先提取原稿中的主体、构图、画幅、文字、参考关系、排除项和参数含义。用户新要求仅覆盖指明改变的部分。
 
-### Mode A: Draft Prompts from Design Intent
-1. **Extract Core Subject & Story** (keep the subject count lean so depth has runway).
-2. **Select Formula & Tokens** using [lexicon-and-formulas.md](./references/lexicon-and-formulas.md):
-   - **Infinite Extension (无限延伸流)**: `[Subject] + [Linear guiding terms] + [Vanishing point] + [Wide-angle lens]`
-   - **Colossal Oppression (巨物压迫流)**: `[Tiny subject] + [Colossal counterpart] + [Worm's-eye / upward angle] + [Scale contrast terms]`
-   - **Atmospheric Depth (空气纵深流)**: `[Blurred foreground occluder] + [Midground subject] + [Layered fog/atmosphere] + [Misty/bokeh background]`
-   - *(See reference file for Telephoto Compression, Tilt-Shift Diorama, and Silhouette Separation formulas.)*
-3. **Replace Object Clutter with Medium & Space**: Instead of listing 5 background objects, specify air density (`haze`, `mist`, `dust particles`), foreground framing (`blurred foreground`), and breathing room (`negative space`).
-4. **Attach Framing & Generator Parameters**:
-   - Aspect ratio (`--ar` / canvas ratio): Avoid `1:1` for strong perspective; use `16:9`/`21:9` for horizontal depth and `9:16` for vertical scale oppression.
-   - Midjourney stylize (`--s`): Recommend `--s 100` to `--s 250` when realistic spatial physics is critical (avoid `--s 1000`, which flattens space into decorative illustration).
+- **诊断**　对照目标找出可见问题，按影响提出最小修改。没看到成图时只说明提示词里的风险。仅要分析则停在分析。需要改写时再查[诊断与改写](./references/diagnostics-and-rewrites.md)。
+- **局改**　只动点名的内容，其余保持不变。不附带“优化”光线、道具、文案、镜头或风格。缺原稿且无法定位时先索取原稿。
+- **仅转换**　只换目标语法，跳过风格设计。把源参数承载的画幅、否定条件、参考用途等转成目标可表达的约束。没有对应控制的参数不编造数值或等效效果，允许说明时单独指出损失。
 
-### Mode B: Diagnose & Upgrade a Flat Prompt (or Flat Output)
-When the user supplies an existing prompt or complains an image looks flat, audit it against [diagnostics-and-rewrites.md](./references/diagnostics-and-rewrites.md):
-1. **Identify Flatness Killers** (static positional phrasing, cluttered object list, default 50mm balance, `uniform lighting`, cramped `1:1` ratio, excessive `--s`).
-2. **Rewrite Incrementally**: Preserve the user's original subject and theme while swapping static nouns for vector verbs, background clutter for atmospheric layers, balanced sizing for extreme scale contrast, and flat light for chiaroscuro/rim light.
-3. **Explain the Delta**: Briefly state what made the original flat and which spatial lever fixes it.
+### C · 多视图与系列
 
----
+先固定共同身份和可核实的外形、材质、颜色、标签、部件关系，再逐张写视点、主体姿态、可见面、动作及变化范围。按请求给定张数，每张标清可执行、待补资料或经允许的概念推演。
 
-## Step 3: Pre-Delivery Verification (Physical Consistency Gate)
+单张正面图只能支持可见投影。缺少标尺或可靠规格时，像素比不能换算厘米、真实手持比例或容量，换角度后投影也会改变。背面、底部、内部、拆装方式和内容物不能凭外观断言。固定泵头不拆，软袋允许自然形变，刚体维持真实结构。只有实物可开启且有资料时才做真实开盖内观。详见[多角度与比例](./references/multi-angle-and-scale-lock.md)，罐装六镜仅供选用。
 
-Before outputting the final prompt, verify every item below:
+## 3. 按用途选择手段
 
-- [ ] **No Optical Contradictions**: Never combine wide-angle stretch (`14mm`, `fisheye`, `deep perspective`) with telephoto flattening (`200mm`, `telephoto`, `flattened image`) in the same prompt.
-- [ ] **No Lighting Contradictions**: Never include `uniform lighting`, `even lighting`, or `flat lighting` when asking for 3D depth; use `chiaroscuro`, `dramatic shadows`, `rim light`, or `volumetric lighting`.
-- [ ] **No Balanced "Tourist Snapshot" Proportions**: If the intent is grandeur or epic scale, explicitly contrast a tiny anchor (`tiny silhouette`, `miniature`) against a colossal structure (`gigantic`, `monolithic`, `overwhelming scale`).
-- [ ] **Breathing Room Preserved**: Background objects are pruned so `negative space`, `layered fog`, or `vanishing point` has visual runway.
-- [ ] **Canvas Matches Depth Axis**: Aspect ratio supports the direction of perspective (`16:9`/`21:9` horizontal, `9:16` vertical; never `1:1` unless explicitly requested).
-- [ ] **Intent Alignment**: Every added technical token serves the user's *design intent* rather than bloating the prompt with redundant synonyms.
+**商品与品牌。** 上架先看识别和保真。未给平台规范时可暂按完整、居中、干净背景、无额外道具起草，说明假设并按需索取产品照和渠道要求。白底、均匀柔光、全清、方图都是有效选择，无需补前景、虚化、台座、反射或强反差。详情图聚焦已知材质与接合处。情景图展示用途，广告主视觉给排字留出指定区域。逆光时可用正面中性补光保护颜色与瓶标。标签需逐字一致时优先使用原稿或后期合成，成图后复核。画面不能证明功效、产地、配方、装量或认证。精华、保健品及其他品类的示例见[商业与电商](./references/commercial-and-ecommerce.md)。
 
----
+**平面与信息。** 用字号、对齐、轮廓、疏密、留白和对比建立层级。图标看小尺寸辨识，流程图看顺序，图表看数值和单位，抽象服务看关系能否被理解。无需默认加入摄影、光影或英文。详见[平面与信息设计](./references/flat-and-information-design.md)。
 
-## Output Contract
+**电影与空间。** 需要空间感时从下表选用。先写机位、距离、前后关系和焦点，再补镜头词。焦距是提示线索，不能单独决定透视。可查[双语词库与六套公式](./references/lexicon-and-formulas.md)。
 
-Structure responses concisely so both the user and downstream image generators can act immediately:
+| 意图 | 可直接描述的画面 |
+| --- | --- |
+| 街道或走廊延伸 | 低机位，边线或反光汇向远处消失点 |
+| 巨物压迫 | 仰拍，保留一个允许出现且尺度熟悉的参照物 |
+| 森林或山谷分层 | 近景纹理清晰，远景反差随雾气减弱 |
+| 长焦极简 | 拉远机位、收紧取景，让远景靠近主体，保留净空 |
+| 移轴微缩 | 高处俯拍，清晰范围集中在狭窄区域 |
+| 动作张力 | 贴近动作前沿，用广角强调运动方向，避开禁止变形的主体 |
+| 人像或电影封面 | 按指定景别取景，焦点放在眼神或指定表情，用明暗分开人物与背景 |
 
-1. **设计意图解码 (Spatial Strategy)**: 1–2 sentences naming the chosen spatial mechanism, lens, lighting, and why it matches the user's desired mood.
-2. **可直接使用的英文提示词 (Prompt)**: Clean, natural, comma-separated English prompt ready to paste (append `--ar` and `--s` if Midjourney or parameter-aware tools are used; otherwise list recommended aspect ratio separately).
-3. **关键转译说明 (Intent → Cue Mapping)**: 3–4 short bullets mapping *what visual effect is wanted → which tokens trigger it*, so the user can iteratively tweak direction, density, scale, or lens with precision.
+## 4. 最后适配交付格式
 
----
+用户指定的语言、篇幅、媒介和输出项优先。只要中文设计说明、单条提示词或镜头表时只给该项。未指定且任务是写生图词时，默认给简短策略、可复制的英文提示词及 3–4 条效果与关键词对照。画面上要求出现的原文不随提示词语言翻译。
 
-## References (Progressive Disclosure)
+- **GPT Image 2 / Nano Banana**　使用无平台旗标的自然语言。前者可按主体、构图、约束分段，后者可用连贯段落说明参考图中保留与改变的部分。用文字交代画幅与排除项，必要时另列画布设置。
+- **Midjourney**　仅在明确指定且目标支持时使用相应参数。保留指定比例，包括 `--ar 1:1`。风格化参数按需求选用，不强加固定值。
+- **FLUX、Stable Diffusion、即梦及未知平台**　默认用自然描述，画幅与界面参数分开。只有已知目标支持时才按其语法拆分负面提示词等设置。不要移植其他平台的旗标。
 
-- Full categorized bilingual keyword bank, all 6 reusable prompt formulas, and mechanism compatibility matrix: [references/lexicon-and-formulas.md](./references/lexicon-and-formulas.md)
-- Flatness diagnostic checklist, pitfall fixes (`--ar`, `--s`, clutter), and before/after rewrite examples: [references/diagnostics-and-rewrites.md](./references/diagnostics-and-rewrites.md)
+## 5. 按用途验收
+
+交付前逐张核对事实、修改范围、数量、比例、净空、排除项与输出格式。检查同一镜头是否同时要求相反的空间效果。人物看焦点，巨构看尺度参照，商品看轮廓、颜色与标签，多视图看部件与身份，平面看辨识与顺序，图表逐项核数。
+
+只有提示词时只能确认文字约束是否齐全。看到成图后再对照实物、原稿、数据和目标尺寸检查偏差。不要声称未做过的验证，不保证文字、尺寸、颜色或跨图一致性。
